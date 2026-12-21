@@ -591,9 +591,10 @@ body.is-ready .hero__line>span{transform:none}
     ticking = false;
     const y = window.scrollY || window.pageYOffset || 0;
     let theme = 'dark';
+    const probe = (header ? header.offsetHeight : 64) + 2;
     for (const s of sections) {
       const r = s.getBoundingClientRect();
-      if (r.top <= 44 && r.bottom > 44) theme = s.dataset.theme;
+      if (r.top <= probe && r.bottom > probe) theme = s.dataset.theme;
     }
     if (header) {
       header.classList.toggle('is-light', theme === 'light');
